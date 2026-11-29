@@ -4,9 +4,6 @@ import android.os.Bundle;
 import android.view.KeyEvent;
 import android.view.WindowManager;
 import android.webkit.WebView;
-import android.webkit.JavascriptInterface;
-import android.view.inputmethod.InputMethodManager;
-import android.content.Context;
 
 public class MainActivity extends Activity {
     WebView w;
@@ -22,7 +19,6 @@ public class MainActivity extends Activity {
         w.getSettings().setMediaPlaybackRequiresUserGesture(false);
         w.getSettings().setAllowFileAccessFromFileURLs(false);
         w.getSettings().setAllowUniversalAccessFromFileURLs(true);
-        w.addJavascriptInterface(new KeyboardBridge(), "TVKeyboard");
         w.setFocusable(true);
         w.setFocusableInTouchMode(true);
         setContentView(w);
@@ -30,10 +26,6 @@ public class MainActivity extends Activity {
         w.loadUrl("file:///android_asset/index.html");
     }
 
-    class KeyboardBridge {
-        @JavascriptInterface public void show(){runOnUiThread(()->{w.requestFocus(); ((InputMethodManager)getSystemService(Context.INPUT_METHOD_SERVICE)).showSoftInput(w, InputMethodManager.SHOW_IMPLICIT);});}
-        @JavascriptInterface public void hide(){runOnUiThread(()->((InputMethodManager)getSystemService(Context.INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(w.getWindowToken(),0));}
-    }
     void immersive(){
         getWindow().getDecorView().setSystemUiVisibility(5894);
     }
