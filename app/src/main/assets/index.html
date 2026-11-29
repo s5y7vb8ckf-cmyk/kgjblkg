@@ -44,11 +44,11 @@ body.bg-white .main-shell{background-image:linear-gradient(rgba(255,255,255,.06)
 .tile small{display:block;font-size:min(1.43vw,2.2vh);color:var(--muted)}
 .tile.active{background:var(--tile-active);color:var(--tile-active-text);border-color:transparent}
 .tile.active small{color:#eafff9}
-.status{font-size:min(1.5vw,2.2vh);text-align:center;color:var(--muted)}
-.verse-slider{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:18px;padding:1.2vh 1.6vw;box-shadow:var(--shadow);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1vw;min-height:8.2vh}
+.status:empty{visibility:hidden}.status{font-size:min(1.5vw,2.2vh);text-align:center;color:var(--muted)}
+.verse-slider{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:18px;padding:1.2vh 1.6vw;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:1vw;min-height:8.2vh}
 .verse-badge{font-size:min(1.55vw,2.3vh);color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));padding:.55em .9em;border-radius:999px;white-space:nowrap}
-.verse-track{overflow:hidden;position:relative;min-height:3.2em}
-.verse-item{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25em;text-align:center;opacity:0;transform:translateX(30px);transition:opacity .45s ease,transform .45s ease}
+.verse-track{position:relative;min-height:8vh;display:grid;align-items:center}
+.verse-item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25em;text-align:center;opacity:0;transform:translateX(30px);transition:opacity .45s ease,transform .45s ease}
 .verse-item.show{opacity:1;transform:translateX(0)}
 .verse-text{font-size:min(2.15vw,3.15vh);line-height:1.6;font-weight:bold;overflow-wrap:anywhere}
 .verse-ref{font-size:min(1.25vw,1.95vh);color:var(--muted)}
@@ -102,6 +102,14 @@ body.night .field input,body.night .field select{background:#1d404a;color:#fff}
   .verse-text{font-size:3.9vw}.verse-ref{font-size:2.7vw}
   .panel{inset:2vh 2.5vw}.panel-head h2{font-size:23px}.panel-body{padding:14px}.grid-2,.grid-3,#iqGrid,.remote-help{grid-template-columns:1fr}
 }
+#praying svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(35vw,52vh);height:auto;display:block;}
+
+body.bg-blue{--text:#ffffff;--muted:#e2e7ef;--panel:#17283f;--line:#8795a9;--accent:#dce3ed;--accent2:#aebaca;--focus:#ffffff;--tile:rgba(9,22,43,.76);--tile-active:#e0e6ee;--tile-active-text:#14243c}
+body.bg-white{--text:#17283f;--muted:#47566c;--panel:#f5f7fa;--line:#aab4c2;--accent:#263b59;--accent2:#43536d;--focus:#334766;--tile:rgba(255,255,255,.86);--tile-active:#263b59;--tile-active-text:#fff}
+body.bg-blue .round-card,body.bg-blue .verse-slider{background:rgba(9,22,43,.76)}
+body.bg-blue .tile.active small{color:#34445b}
+body.bg-blue .btn.primary{color:#14243c}body.bg-blue .btn:not(.primary){background:#263b59;color:#fff}body.bg-blue .card{background:#24354c}body.bg-blue .remote-help div{background:#17283f}body.bg-blue .focus-ring:focus,body.bg-blue .btn:focus{box-shadow:0 0 0 5px #63728a}body.bg-white .focus-ring:focus{box-shadow:0 0 0 5px #c7ced8}
+body.bg-blue #zikr{background:#14243c}body.bg-white #zikr{background:#eef1f5}
 </style>
 </head>
 <body>
@@ -129,13 +137,13 @@ body.night .field input,body.night .field select{background:#1d404a;color:#fff}
     <div class="times" id="times"></div>
     <div class="status" id="status"></div>
     <div class="verse-slider" id="verseSlider">
-      <div class="verse-badge">آيات وتذكير</div>
+      
       <div class="verse-track"><div class="verse-item show" id="verseItem"><div class="verse-text" id="verseText">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</div><div class="verse-ref" id="verseRef">سورة الرعد: 28</div></div></div>
-      <div class="verse-index" id="verseIndex">1 / 1</div>
+      
     </div>
   </div>
 
-  <div id="praying"></div>
+  <div id="praying"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-label="ممنوع استخدام الجوال"><g fill="none" stroke="#ff2525" stroke-width="12" stroke-linejoin="round"><rect x="82" y="49" width="76" height="142" rx="12"/><path d="M109 172h22" stroke-linecap="round"/><circle cx="120" cy="120" r="106" stroke-width="16"/><path d="M45 195 195 45" stroke-width="18"/></g></svg></div>
   <div id="zikr"><div class="zikr-wrap"><h2>أذكار ما بعد الصلاة</h2><div id="zikrText">أستغفر الله</div><div id="zikrFoot">تقبل الله منا ومنكم صالح الأعمال</div></div></div>
 
   <section id="settings" class="panel" hidden>
@@ -180,7 +188,7 @@ body.night .field input,body.night .field select{background:#1d404a;color:#fff}
         <div class="card">
           <h3>العرض والمظهر</h3>
           <div class="grid-2">
-            <div class="field"><label for="theme">الثيم</label><select class="focus-ring" id="theme" data-remote="1"><option value="">الألوان الافتراضية</option><option value="blue">أبيض وسماوي</option><option value="mint">نعناعي</option><option value="night">ليلي</option></select></div>
+            <div class="field"><label for="theme">الثيم</label><select class="focus-ring" id="theme" data-remote="1"><option value="">الألوان الافتراضية</option><option value="blue">أبيض وكحلي</option><option value="mint">نعناعي</option><option value="night">ليلي</option></select></div>
             <div class="field"><label for="bgChoice">الخلفية</label><select class="focus-ring" id="bgChoice" data-remote="1"><option value="blue">الخلفية الزرقاء</option><option value="white">الخلفية البيضاء</option></select></div>
             <div class="field"><label for="volume">صوت التنبيه (0-100)</label><input class="focus-ring" id="volume" data-remote="1" type="number" min="0" max="100"></div>
             <div class="field"><label for="blank">مدة الشاشة السوداء بعد الإقامة (دقائق)</label><input class="focus-ring" id="blank" data-remote="1" type="number" min="0" max="60"></div>
@@ -300,7 +308,6 @@ function updateVerse(force=false){
   setTimeout(()=>{
     $('verseText').textContent=verses[versePointer][0];
     $('verseRef').textContent=verses[versePointer][1];
-    $('verseIndex').textContent=(versePointer+1)+' / '+verses.length;
     item.classList.add('show');
   },200);
 }
@@ -323,7 +330,7 @@ function tick(){
     const e=today.find(x=>x.i===i);
     return `<div class="tile ${next&&next.i===i?'active':''}"><h3>${e?e.n:names[i]}</h3><b>${format12(e?.a)}</b><small>${i===1?'':('الإقامة '+format12(e?.q))}</small></div>`;
   }).join('');
-  $('status').textContent = today.length ? ('مواقيت محسوبة بطريقة أم القرى • '+cfg.city+' • راجع مطابقتها مع تقويم المسجد') : 'اتصل بالإنترنت لتحميل المواقيت';
+  $('status').textContent = today.length ? '' : 'اتصل بالإنترنت لتحميل المواقيت';
 
   let active = all.filter(e=>e.q && now>=e.q && now < +e.q + (Number(cfg.blank)+Number(cfg.azkar))*60000).pop();
   let age = active ? (now-active.q)/1000 : 0;
@@ -419,17 +426,22 @@ function save(){
 }
 function beep(){
   try{
-    const liveVolume = $('settings').hidden ? cfg.volume : Math.max(0,Math.min(100, Number($('volume').value)||0));
-    if(!liveVolume) return;
-    ac = ac || new (window.AudioContext||window.webkitAudioContext)(); ac.resume();
-    for(let i=0;i<2;i++){
-      const o=ac.createOscillator(), g=ac.createGain(), t=ac.currentTime+i*.42;
-      o.type='sine'; o.frequency.value=620; o.connect(g); g.connect(ac.destination);
-      g.gain.setValueAtTime(.0001,t);
-      g.gain.linearRampToValueAtTime(liveVolume/350,t+.03);
-      g.gain.exponentialRampToValueAtTime(.0001,t+.28);
-      o.start(t); o.stop(t+.30);
-    }
+    const volume = $('settings').hidden ? cfg.volume : Math.max(0,Math.min(100,Number($('volume').value)||0));
+    if(!volume)return;
+    ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+    ac.resume().then(()=>{
+      const start=ac.currentTime+.025;
+      const master=ac.createGain();master.gain.value=volume/100*.55;master.connect(ac.destination);
+      [[660,0],[880,.48],[660,1.03]].forEach(([f,offset])=>{
+        [[1,.65,.62],[2,.15,.36],[2.76,.055,.22]].forEach(([ratio,amp,decay])=>{
+          const o=ac.createOscillator(),g=ac.createGain(),t=start+offset;
+          o.type='sine';o.frequency.value=f*ratio;o.connect(g);g.connect(master);
+          g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(amp,t+.045);
+          g.gain.exponentialRampToValueAtTime(.0001,t+decay);o.start(t);o.stop(t+decay+.02);
+        });
+      });
+      setTimeout(()=>master.disconnect(),2200);
+    }).catch(()=>{});
   }catch(e){}
 }
 function demo(){ testStart=Date.now(); testBell=false; toggleSettings(false); tick(); }
